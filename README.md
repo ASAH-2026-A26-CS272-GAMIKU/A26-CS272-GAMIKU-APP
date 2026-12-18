@@ -20,7 +20,7 @@ harian pada operasional dapur. Pengguna dapat mencatat stok masuk dan
 terpakai, melihat sisa stok, serta mengetahui bahan yang perlu dibeli
 berdasarkan batas minimum masing-masing bahan.
 
-Rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/community/file/1713171680877078197).
+Rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1&t=eZvqldQOMjUNL6yK-1).
 
 ---
 
