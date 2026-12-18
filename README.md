@@ -28,9 +28,9 @@ Rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/commu
   
 ### 1. SplashPage
 
-Halaman pembuka berisi logo GAMIKU, slogan singkat, dan bar _loading_ selagi aplikasi memeriksa sesi login.
+Halaman pembuka berisi logo GAMIKU, slogan singkat, dan bar loading selagi aplikasi memeriksa sesi login.
   
-<img width="345" height="748" alt="image" src="https://github.com/user-attachments/assets/e2262170-a680-49fe-8dc1-84face9a7dee" />
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/3582828d-1ce2-4205-9c8b-6440a9a2eacb" />
 
 ---
 
@@ -38,164 +38,82 @@ Halaman pembuka berisi logo GAMIKU, slogan singkat, dan bar _loading_ selagi apl
 
 #### a. Masuk (Login)
 
-<img width="342" height="743" alt="image" src="https://github.com/user-attachments/assets/ca4fd004-6480-406f-8303-f9a3b91b579b" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/00be32ee-060f-440f-a9d0-473519706720" />
 
 - Login menggunakan email dan kata sandi.
 - Tombol ikon mata untuk menampilkan atau menyembunyikan kata sandi.
 - Pilihan **Ingat email saya** agar email terisi otomatis.
 
+<img width="1897" height="70" alt="image" src="https://github.com/user-attachments/assets/b711b267-2532-4c6b-abc9-0bdccf393ffc" />
+
 Ketika berhasil masuk, akan muncul notifikasi.
 
-<img width="346" height="72" alt="image" src="https://github.com/user-attachments/assets/d143a1c9-714a-4766-878b-cdca649d02fd" />
+#### Validasi Input (Masuk/login)
 
-#### Validasi Input
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/0eab1d82-068b-4f59-a300-6c8a873ceef0" />
 
-<table>
-  <tr>
-    <th width="55%" align="center">Penjelasan Validasi</th>
-    <th width="45%" align="center">Tampilan</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <b>Email dan Kata Sandi</b>
-      <ul>
-        <li>Email wajib diisi dengan format yang benar.</li>
-        <li>Kata sandi wajib diisi.</li>
-        <li>Jika akun tidak cocok, muncul pesan <b>Email atau kata sandi salah.</b></li>
-      </ul>
-    </td>
-    <td align="center" valign="middle">
-      <img width="347" height="111" alt="Validasi masuk 1" src="https://github.com/user-attachments/assets/24e2acca-5d65-46ab-9cf7-71d13233def2" /><br/>
-      <img width="346" height="96" alt="Validasi masuk 2" src="https://github.com/user-attachments/assets/398d3e8d-b732-4631-9dee-49390321a55d" />
-    </td>
-  </tr>
-</table>
-
+- Email: Wajib diisi dengan format email yang valid (maksimal 254 karakter, spasi otomatis dihapus). Jika kosong, muncul pesan Email wajib diisi., dan jika format salah muncul Format email tidak valid, contoh: nama@email.com.
+- Kata Sandi: Wajib diisi (Kata sandi wajib diisi.). Tidak menerapkan aturan kompleksitas pendaftaran agar akun lama tetap bisa masuk.
+- Kredensial Tidak Sesuai: Jika kombinasi email dan kata sandi tidak cocok, muncul notifikasi Email atau kata sandi salah.
+- Fokus & Umpan Balik: Pesan kesalahan tampil di bawah kolom yang disentuh atau saat tombol Masuk ditekan, lalu fokus kursor diarahkan ke kolom pertama yang belum valid.
 
 #### b. Daftar (Register)
 
-<img width="345" height="757" alt="image" src="https://github.com/user-attachments/assets/4d564057-c901-4bea-ae75-4266cf7309d6" />
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/87ed00b9-9588-48c6-b650-8027deb2fbff" />
 
 - Mengisi nama lengkap, email, kata sandi, dan ulangi kata sandi.
 - Daftar syarat kata sandi berubah hijau saat terpenuhi.
 - Pesan kesalahan muncul di bawah isian yang belum sesuai.
 
-#### Validasi Input
+#### Validasi Input (Daftar/Register)
 
-<table>
-  <tr>
-    <th width="55%" align="center">Penjelasan Validasi</th>
-    <th width="45%" align="center">Tampilan</th>
-  </tr>
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/a7396da9-ace1-49e1-bd99-7948a80f9349" />
 
-  <tr>
-    <td valign="top">
-      <b>Nama Lengkap</b>
-      <ul>
-        <li>Wajib diisi. Pesan: <i>Nama lengkap wajib diisi.</i></li>
-        <li>Tidak boleh mengandung angka. Pesan: <i>Nama tidak boleh mengandung angka.</i></li>
-        <li>Huruf saja, tanda baca tidak di awal. Pesan: <i>Gunakan huruf saja. Tanda baca tidak boleh di awal.</i></li>
-        <li>Minimal 3 huruf. Pesan: <i>Nama minimal 3 huruf.</i></li>
-        <li>Huruf sama tidak berulang 3 kali. Pesan: <i>Huruf yang sama tidak boleh berulang 3 kali.</i></li>
-      </ul>
-    </td>
-    <td align="center" valign="middle">
-      <img width="343" height="107" alt="Validasi nama 1" src="https://github.com/user-attachments/assets/74a637a5-b739-4fce-b32c-cd585f21c833" /><br/>
-      <img width="345" height="102" alt="Validasi nama 2" src="https://github.com/user-attachments/assets/addd1a84-7e13-469e-b463-ac26585a8033" /><br/>
-      <img width="348" height="107" alt="Validasi nama 3" src="https://github.com/user-attachments/assets/f1669769-c80c-4a3d-b009-ef7014d52d80" />
-    </td>
-  </tr>
-
-  <tr>
-    <td valign="top">
-      <b>Email</b>
-      <ul>
-        <li>Wajib diisi. Pesan: <i>Email wajib diisi.</i></li>
-        <li>Format benar, maksimal 254 karakter. Pesan: <i>Format email tidak valid, contoh: nama@email.com.</i></li>
-      </ul>
-    </td>
-    <td align="center" valign="middle">
-      <img width="347" height="106" alt="Validasi email 1" src="https://github.com/user-attachments/assets/edf0dbbf-94ef-4529-9237-6acc2e624f59" /><br/>
-      <img width="343" height="95" alt="Validasi email 2" src="https://github.com/user-attachments/assets/25a67b2a-95db-4a95-b575-264003e9a02e" />
-    </td>
-  </tr>
-
-  <tr>
-    <td valign="top">
-      <b>Kata Sandi</b>
-      <ul>
-        <li>Wajib diisi. Pesan: <i>Kata sandi wajib diisi.</i></li>
-        <li>Minimal 8 karakter, huruf besar, huruf kecil, angka, tanpa spasi. Pesan: <i>Kata sandi belum memenuhi syarat.</i></li>
-        <li>Tidak memuat nama email (bagian sebelum @, minimal 3 karakter). Pesan: <i>Kata sandi tidak boleh memuat nama email Anda.</i></li>
-      </ul>
-    </td>
-    <td align="center" valign="middle">
-      <img width="347" height="97" alt="Validasi kata sandi 1" src="https://github.com/user-attachments/assets/2a37d057-98b4-43e4-b30b-d6626bcc0889" /><br/>
-      <img width="342" height="86" alt="Validasi kata sandi 2" src="https://github.com/user-attachments/assets/91d6639d-8651-4ed3-8a61-1df04d89ade9" />
-    </td>
-  </tr>
-
-  <tr>
-    <td valign="top">
-      <b>Ulangi Kata Sandi</b>
-      <ul>
-        <li>Wajib diisi. Pesan: <i>Ulangi kata sandi Anda.</i></li>
-        <li>Sama dengan kata sandi. Pesan: <i>Kata sandi tidak sama.</i></li>
-      </ul>
-    </td>
-    <td align="center" valign="middle">
-      <img width="341" height="97" alt="Validasi ulangi kata sandi 1" src="https://github.com/user-attachments/assets/487a7159-15fe-47f2-bba0-54f7f8c4f520" /><br/>
-      <img width="346" height="102" alt="Validasi ulangi kata sandi 2" src="https://github.com/user-attachments/assets/a3558719-ebce-4951-898d-d04cc476f5d7" />
-    </td>
-  </tr>
-
-  <tr>
-    <td colspan="2">
-      <b>Pencegahan saat mengetik:</b> angka dan simbol tidak bisa dimasukkan ke nama (maksimal 50 karakter), spasi ganda dirapikan, spasi pada email dihapus, dan kata sandi dibatasi 72 karakter.<br/><br/>
-      Pesan muncul setelah kolom ditinggalkan atau tombol ditekan. Saat tombol ditekan, kursor diarahkan ke kolom pertama yang salah.
-    </td>
-  </tr>
-</table>
+- Nama Lengkap: Wajib diisi (Nama lengkap wajib diisi.), minimal 3 huruf, maksimal 50 karakter, tanpa angka, tanda baca tidak boleh di awal, dan huruf yang sama tidak boleh berulang 3 kali. Saat mengetik, angka/simbol di luar pola difilter dan spasi ganda dirapikan.
+- Email: Wajib diisi dan berformat valid (maksimal 254 karakter, spasi dihapus).
+- Kata Sandi: Wajib diisi, maksimal 72 byte, serta harus memenuhi indikator syarat langsung di bawah kolom: minimal 8 karakter, ada huruf besar dan huruf kecil, ada angka, dan tanpa spasi (pembatasan berbasis nama email sudah dihapus).
+- Ulangi Kata Sandi: Wajib diisi (Ulangi kata sandi Anda.) dan harus sama dengan kolom kata sandi (Kata sandi tidak sama.).
+- Fokus & Umpan Balik: Validasi muncul saat kolom kehilangan fokus (blur)
  
 ---
 
 ### 3. BerandaPage
 
-<img width="343" height="752" alt="image" src="https://github.com/user-attachments/assets/b698f8b8-a920-4cf7-b172-e30dcf4b1e96" />
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/63026248-d779-4ba2-8db0-ec7bc5a0d955" />
 
 #### a. Navbar/Banner
 
-Berisi logo dan nama aplikasi, tombol **Refresh** untuk memuat ulang data, serta tombol **Profile** untuk membuka pengaturan.
+Berisi tombol **Sidebar Hamburger** untuk membuka menu navigasi, logo dan nama aplikasi, tombol Refresh untuk sinkronisasi data, serta tombol Profile untuk membuka pengaturan akun.
 
-<img width="347" height="76" alt="image" src="https://github.com/user-attachments/assets/59901960-c650-49b6-8cae-eff2f2d3367f" />
+<img width="1900" height="72" alt="image" src="https://github.com/user-attachments/assets/dd9a5c64-0436-4e21-ad40-e3c3e90a1cd4" />
 
 #### b. Header
 
 Kalimat sapa kepada pengguna dengan tombol **Catat Stok** sebagai navigasi pintasan untuk ke form pencatatan.
 
-<img width="345" height="176" alt="image" src="https://github.com/user-attachments/assets/009be3ef-64a1-40fe-abd8-88dfa4b572c1" />
+<img width="1916" height="207" alt="image" src="https://github.com/user-attachments/assets/8794c9a9-3ae2-4480-9326-9e8d6739089a" />
 
 #### c. Statistik Stok & Peringatan
 
-<img width="346" height="100" alt="image" src="https://github.com/user-attachments/assets/9cfb1b0e-54a3-472f-a425-724528a7c379" />
+<img width="1897" height="126" alt="image" src="https://github.com/user-attachments/assets/155aceaa-f164-482d-a7bc-bff7fca7791e" />
 
 Menampilkan **Total Bahan**, **Stok Aman**, dan **Stok Menipis**. Setiap kartu dapat ditekan untuk memfilter daftar stok di bawahnya.
 
-<img width="346" height="140" alt="image" src="https://github.com/user-attachments/assets/39c3dc87-afb6-4b96-ab9f-bca733e9b22d" />
+<img width="656" height="176" alt="image" src="https://github.com/user-attachments/assets/fffccb1c-23cf-437e-866a-4bb04104f080" />
 
-Daftar bahan yang berada di bawah batas minimum. Tombol **+ Stok** membuka form dengan mode stok masuk.
+Daftar bahan yang berada di bawah batas minimum. Tombol + Stok membuka form dengan mode stok masuk.
 
-#### e. Thumbnail Stok Bahan Baku
+#### d. Thumbnail Stok Bahan Baku
 
-<img width="346" height="503" alt="image" src="https://github.com/user-attachments/assets/6eb8f37b-5e02-4797-b001-1eb5c8cfac4e" />
+<img width="501" height="577" alt="image" src="https://github.com/user-attachments/assets/49a960d3-d275-4ed0-af71-46f6b027df69" />
 
 Ringkasan maksimal lima bahan beserta sisa stok, tanggal pembaruan, batas minimum, dan bar indikator (hijau = aman, merah = menipis). Tekan bahan untuk mencatat stok, atau **Lihat Selengkapnya** untuk membuka halaman Stok.
  
-#### f. Bottom Bar
+#### e. Navigasi Sidebar Hamburger
 
-<img width="342" height="45" alt="image" src="https://github.com/user-attachments/assets/4e6eea36-e030-40de-b233-574b738f831e" />
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/3dc42168-c8ff-46a9-be9f-7752392358c4" />
 
-Navigasi utama menuju halaman **Beranda**, **Stok**, **Belanja**, dan **Riwayat**. Menu yang aktif ditandai berwarna merah.
+Navigasi utama menggunakan drawer sidebar (mendukung tutup via tombol X, klik area luar, atau tombol Escape) menuju **Beranda**, **Stok**, **Belanja**, dan **Riwayat**. Akses pengaturan akun tersedia langsung melalui ikon profil di navbar atas.
 
 ---
 
@@ -203,7 +121,7 @@ Navigasi utama menuju halaman **Beranda**, **Stok**, **Belanja**, dan **Riwayat*
 
 #### a. Tombol Aksi dan Daftar Bahan
 
-<img width="342" height="748" alt="image" src="https://github.com/user-attachments/assets/b1b86cc4-9cd6-48c7-a090-4b17d7b97818" />
+<img width="1897" height="907" alt="image" src="https://github.com/user-attachments/assets/833d11d2-700c-4105-88f4-f7fce5a8dbff" />
 
 - Tombol **Catat Stok** dan **Tambah Bahan**.
 - Pencarian nama bahan serta filter **Semua**, **Menipis**, dan **Aman**.
@@ -211,24 +129,24 @@ Navigasi utama menuju halaman **Beranda**, **Stok**, **Belanja**, dan **Riwayat*
  
 #### b. Form Catat Stok
 
-<img width="347" height="750" alt="image" src="https://github.com/user-attachments/assets/9e0ad8f4-6698-48d7-87be-72e052ebfc42" />
- 
-- Memilih bahan dan tanggal pencatatan.
+<img width="1896" height="910" alt="image" src="https://github.com/user-attachments/assets/64c08599-5420-4d85-9097-f3d4be59f25c" />
+
+- Memilih bahan dan tanggal pencatatan (tanggal yang sudah berlalu diblokir).
 - Memilih mode **Stok Masuk** atau **Stok Terpakai**.
 - Stok awal terisi otomatis dan estimasi sisa dihitung langsung.
 - Penyimpanan ditolak jika jumlah terpakai melebihi stok.
  
 #### c. Form Tambah / Edit Bahan
 
-<img width="348" height="752" alt="image" src="https://github.com/user-attachments/assets/aab11ac7-1837-41ab-b58c-d32ebdf632db" />
+<img width="1901" height="907" alt="image" src="https://github.com/user-attachments/assets/e5c0d812-9553-4371-9870-023ee865bfbc" />
 
-<img width="346" height="752" alt="image" src="https://github.com/user-attachments/assets/745f82ef-c221-4dc8-b08a-0696bf9e7cce" />
+<img width="1897" height="911" alt="image" src="https://github.com/user-attachments/assets/46f49038-ce85-4a48-a705-89b4fb2fbd33" />
 
 Mengisi nama bahan, satuan, dan batas minimum stok. Nama bahan yang sama tidak dapat didaftarkan dua kali.
  
 #### d. Konfirmasi Hapus
 
-<img width="345" height="260" alt="image" src="https://github.com/user-attachments/assets/b92e4409-9fb9-4351-bd2f-3758f63a25d3" />
+<img width="1897" height="907" alt="image" src="https://github.com/user-attachments/assets/58229c55-7a0a-4f8f-85d8-6613986d9f7b" />
 
 Dialog konfirmasi untuk mencegah bahan terhapus tanpa sengaja.
  
@@ -238,39 +156,39 @@ Dialog konfirmasi untuk mencegah bahan terhapus tanpa sengaja.
 
 Berisi bahan yang berada di bawah batas minimum beserta jumlah kekurangannya.
  
-<img width="345" height="750" alt="image" src="https://github.com/user-attachments/assets/bcd2a9fe-b3b0-469a-840d-1d47adf69efa" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/04d56731-8617-493a-a4b8-804affb77f29" />
 
 #### a. Bahan dapat dicentang sebagai **Sudah Dibeli**, dilengkapi bar progres.
 
-<img width="343" height="307" alt="image" src="https://github.com/user-attachments/assets/17568179-4545-4336-8183-09e2bc43ade0" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/897698b1-632c-43b3-a99c-7fbc43ca78c3" />
 
 #### b. Tombol **Salin Daftar** menyalin daftar yang belum dibeli.
 
-<img width="343" height="67" alt="image" src="https://github.com/user-attachments/assets/1c546659-4a79-4c5d-b194-77a73fbfd5c9" />
+<img width="1917" height="82" alt="image" src="https://github.com/user-attachments/assets/9e50937f-e1d4-4182-93d6-3b2821cbef26" />
 
-<img width="346" height="71" alt="image" src="https://github.com/user-attachments/assets/3db8b7d9-f629-45a1-9d74-25b2d072469a" />
+<img width="1907" height="82" alt="image" src="https://github.com/user-attachments/assets/9afa9565-cc46-4dea-8280-09d93ce8c980" />
 
 #### c. Tombol **Catat Masuk** membuka form stok masuk.
 
-<img width="133" height="91" alt="image" src="https://github.com/user-attachments/assets/e671b8d0-0ac5-418f-82a4-4e6fce198893" />
- 
+<img width="1917" height="120" alt="image" src="https://github.com/user-attachments/assets/1ec057bb-95fa-4b11-a172-48ed4e18a68f" />
+
 ---
  
 ### 7. RiwayatPage
  
-<img width="346" height="747" alt="image" src="https://github.com/user-attachments/assets/754e20ef-094e-4aaf-84a8-c3b7552d162c" />
+<img width="1900" height="906" alt="image" src="https://github.com/user-attachments/assets/e670e5da-72dc-4081-87bd-d3baf058ad04" />
 
 #### a. Filter periode: semua, hari ini, 7 hari, bulan ini, atau tanggal pilihan.
 
-<img width="347" height="180" alt="image" src="https://github.com/user-attachments/assets/57137515-05bb-4426-8130-b24407ee7686" />
+<img width="1900" height="195" alt="image" src="https://github.com/user-attachments/assets/8b8e777a-231c-4bef-b9d9-f18d352c48b6" />
 
 #### b. Total masuk, terpakai, dan sisa saat ini dikelompokkan per satuan.
 
-<img width="347" height="166" alt="image" src="https://github.com/user-attachments/assets/3e2c56ba-8641-4bd5-ba03-feaaae4c207b" />
+<img width="1901" height="201" alt="image" src="https://github.com/user-attachments/assets/24473909-2e2f-4584-b31e-5e734b7ce357" />
 
 #### c. Tombol **Unduh CSV** untuk menyimpan laporan sesuai periode.
 
-<img width="706" height="187" alt="image" src="https://github.com/user-attachments/assets/ed1c4586-814c-48ab-a354-e863f889cc62" />
+<img width="1318" height="107" alt="image" src="https://github.com/user-attachments/assets/0eabb1cb-c33f-47b6-b46d-1e67c53ffaa3" />
 
 ---
  
@@ -280,13 +198,13 @@ Berisi bahan yang berada di bawah batas minimum beserta jumlah kekurangannya.
  
 Berisi menu **Profil dan keamanan** serta tombol **Keluar**.
 
-<img width="342" height="752" alt="image" src="https://github.com/user-attachments/assets/8933d016-ba13-4ca4-befe-9a6651b7dc2a" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/10c8677e-434f-4315-8d71-471e1427c657" />
 
 #### b. Profil dan Keamanan
  
 Mengubah nama lengkap dan kata sandi, dengan dialog konfirmasi sebelum perubahan disimpan.
 
-<img width="343" height="751" alt="image" src="https://github.com/user-attachments/assets/4f0c844e-2cef-4cb9-96a1-f3ac2d618194" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/1befd7c3-f5a3-4da7-a89f-dbc140c1f8d5" />
 
 ---
 </details>
