@@ -1,0 +1,56 @@
+[
+  {
+    "nama": "  ayam potong ",
+    "satuan": "KG",
+    "stok_awal": 10.0,
+    "stok_masuk": 5.0,
+    "stok_terpakai": 13.5,
+    "sisa_stok": 1.5,
+    "batas_minimum": 3.0
+  },
+  {
+    "nama": "cabai rawit",
+    "satuan": "kg",
+    "stok_awal": 4.0,
+    "stok_masuk": 0.0,
+    "stok_terpakai": 4.0,
+    "sisa_stok": 0.0,
+    "batas_minimum": 2.0
+  },
+  {
+    "nama": "ikan nila",
+    "satuan": "Kg",
+    "stok_awal": 6.0,
+    "stok_masuk": 4.0,
+    "stok_terpakai": 4.0,
+    "sisa_stok": 6.0,
+    "batas_minimum": 3.0
+  },
+  {
+    "nama": "tempe",
+    "satuan": "Papan",
+    "stok_awal": 15.0,
+    "stok_masuk": 10.0,
+    "stok_terpakai": 10.0,
+    "sisa_stok": 15.0,
+    "batas_minimum": 5.0
+  },
+  {
+    "nama": "minyak goreng",
+    "satuan": "Liter",
+    "stok_awal": 8.0,
+    "stok_masuk": 4.0,
+    "stok_terpakai": 9.5,
+    "sisa_stok": 2.5,
+    "batas_minimum": 4.0
+  },
+  {
+    "nama": "bebek potong",
+    "satuan": "kg",
+    "stok_awal": 5.0,
+    "stok_masuk": 0.0,
+    "stok_terpakai": 3.0,
+    "sisa_stok": null,
+    "batas_minimum": 2.0
+  }
+]

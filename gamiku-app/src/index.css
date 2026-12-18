@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+  Font Gotham (berlisensi, tidak tersedia gratis di Google Fonts).
+  Taruh file milikmu di: public/fonts/Gotham-Bold.woff2 (dan/atau .woff).
+  Jika file tidak ada, browser otomatis memakai Montserrat (lihat --font-gotham).
+*/
+@font-face {
+  font-family: "Gotham";
+  src:
+    local("Gotham Bold"),
+    local("Gotham-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-gotham: "Gotham", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-splash-logo: splash-logo 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-splash-ripple: splash-ripple 2.4s ease-out infinite;
+  --animate-splash-fade-up: splash-fade-up 0.7s ease-out both;
+  --animate-splash-float: splash-float 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s infinite;
+
+  @keyframes splash-logo {
+    from {
+      opacity: 0;
+      transform: scale(0.15);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes splash-ripple {
+    0% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+
+  @keyframes splash-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes splash-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-24px);
+    }
+  }
+
+  /* Kilau pada kerangka pemuatan (Skeleton.jsx) */
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #fdf8f5;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+  }
+}
