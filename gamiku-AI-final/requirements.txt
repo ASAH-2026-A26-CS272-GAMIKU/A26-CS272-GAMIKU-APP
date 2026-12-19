@@ -1,0 +1,9 @@
+# Hanya paket yang dibutuhkan saat API berjalan (Vercel menyediakan servernya sendiri, jadi tanpa uvicorn)
+# Versi disamakan dengan lingkungan saat model dilatih (penting untuk file .joblib)
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+joblib==1.6.0
+fastapi==0.168.1
+pydantic==2.14.4
+httpx==0.29.0

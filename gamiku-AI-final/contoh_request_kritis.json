@@ -1,0 +1,48 @@
+{
+  "bahan": "Ayam",
+  "batas_minimum": 5.0,
+  "riwayat": [
+    {
+      "tanggal": "2026-11-18",
+      "stok_masuk": 40.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 58.0
+    },
+    {
+      "tanggal": "2026-11-19",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 50.0
+    },
+    {
+      "tanggal": "2026-11-20",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 42.0
+    },
+    {
+      "tanggal": "2026-11-21",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 34.0
+    },
+    {
+      "tanggal": "2026-11-22",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 26.0
+    },
+    {
+      "tanggal": "2026-11-23",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 18.0
+    },
+    {
+      "tanggal": "2026-11-24",
+      "stok_masuk": 0.0,
+      "stok_terpakai": 8.0,
+      "stok_sisa": 10.0
+    }
+  ]
+}
