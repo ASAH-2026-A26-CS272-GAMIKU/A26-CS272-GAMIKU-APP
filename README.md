@@ -4,12 +4,14 @@
 
 
 
-## Anggota Tim
+## ANGGOTA TIM (A26-CS272)
 
 | Deny Candra Kasuma | Aliyah Azzah Sekedang | Franklyn Galvin Lodo | Zidan Daffa Ramadhan | Muhammad Nur Alfian | Dwi Santoso |
-|:------------------:|:---------------------:|:--------------------:|:--------------------:|:-------------------:|:-----------:|
-| FS269B6Y0425       | FS269B6X0151          | FS269B6Y0637         | DS269B6Y1832         | DS269B6Y1218        | AE466B6Y0486 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| FS269B6Y0425 | FS269B6X0151 | FS269B6Y0637 | DS269B6Y1832 | DS269B6Y1218 | AE466B6Y0486 |
+| [![GitHub](https://img.shields.io/badge/GITHUB-DENY--006-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Deny-006) | [![GitHub](https://img.shields.io/badge/GITHUB-ALIYAH06667-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/aliyah06667) | [![GitHub](https://img.shields.io/badge/GITHUB-FRAANKLYNN-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/fraanklynn) | [![GitHub](https://img.shields.io/badge/GITHUB-HTML--ZIDANN-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/html-zidann) | [![GitHub](https://img.shields.io/badge/GITHUB-MUHAMMADNURALFIAN-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/muhammadnuralfian) | [![GitHub](https://img.shields.io/badge/GITHUB-DWISSS1010--STACK-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/dwisss1010-stack) |
 
+---
 
 ## 📁 DESKRIPSI APLIKASI
 
@@ -20,7 +22,7 @@ harian pada operasional dapur. Pengguna dapat mencatat stok masuk dan
 terpakai, melihat sisa stok, serta mengetahui bahan yang perlu dibeli
 berdasarkan batas minimum masing-masing bahan.
 
-Rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1&t=eZvqldQOMjUNL6yK-1).
+Berikut rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1&t=eZvqldQOMjUNL6yK-1).
 
 ---
 
@@ -207,10 +209,14 @@ Mengubah nama lengkap dan kata sandi, dengan dialog konfirmasi sebelum perubahan
 <img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/1befd7c3-f5a3-4da7-a89f-dbc140c1f8d5" />
 
 ---
-</details>
 
-<details>
-<summary><h2>📁 TEKNOLOGI</h2></summary>
+## 📁 STRUKTUR FOLDER
+
+
+
+---
+
+## 📁 TEKNOLOGI
 
 <p>
 
@@ -288,6 +294,5 @@ Kode dipisahkan sesuai folder:
 </p>
 
 ---
-</details>
 
 
