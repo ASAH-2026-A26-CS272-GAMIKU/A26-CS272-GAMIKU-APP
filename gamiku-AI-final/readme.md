@@ -9,7 +9,7 @@ Pemilik UMKM kuliner (rumah makan/warung) umumnya mengelola bahan baku seperti a
 
 **Pengguna:** pemilik/staf usaha kuliner "GAMIKU". 
 
-**Jenis tugas model:** klasifikasi biner (`aman` vs **`berisiko)`**dengan tiga status peringatan (`aman`, `waspada`, `kritis`).
+**Jenis tugas model:** klasifikasi biner (`aman` vs `berisiko)`dengan tiga status peringatan (`aman`, `waspada`, `kritis`).
 
 ## 2. Data dan Sumber
 
