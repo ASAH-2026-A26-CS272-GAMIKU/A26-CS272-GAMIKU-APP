@@ -2,7 +2,7 @@
 
 Dokumentasi lengkap bagian **AI (Machine Learning & Generative AI)** untuk proyek capstone **GAMIKU**, mencakup dua layanan yang saling melengkapi:
 
-1. **API Prediksi Risiko Stok :** model klasifikasi **Logistic Regression** untuk memprediksi risiko stok bahan baku besok (`aman` / `waspada` / `kritis`) beserta rekomendasi belanja dari **Gemini (`gemini-3.1-flash-lite`)**. Sudah di-deploy online di Vercel: **`https://gamiku-capstone-project.vercel.app`**.
+1. **API Prediksi Risiko Stok :** model klasifikasi **Logistic Regression** untuk memprediksi risiko stok bahan baku besok (`aman` / `waspada` / `kritis`) beserta rekomendasi belanja dari **Gemini (`gemini-3.1-flash-lite`)**. Sudah di-deploy online di Vercel: **`https://gamikuapp-a26cs272.vercel.app/docs`**.
 2. **Gen AI Stok Service (`gamiku-ai-service/` di `gamiku-app-capstone`):** layanan **FastAPI + Gemini (`gemini-3.5-flash-lite`)** yang terhubung langsung ke antarmuka web `gamiku-app` untuk menghasilkan **ringkasan & prioritas restock harian** serta **asisten tanya jawab inventaris**.
 
 > **Status 19 Des 2026:** Model klasifikasi, kedua layanan Gen AI, dan deployment Vercel untuk API Prediksi Risiko Stok sudah selesai dan teruji. Seluruh angka evaluasi pada Bagian 3–4 berasal dari `Capstone_Project_revisi.ipynb` (scikit-learn `1.6.1`, pandas `2.2.3`, numpy `2.4.6`).
