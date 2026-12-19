@@ -41,6 +41,8 @@ harian pada operasional dapur. Pengguna dapat mencatat stok masuk dan
 terpakai, melihat sisa stok, serta mengetahui bahan yang perlu dibeli
 berdasarkan batas minimum masing-masing bahan.
 
+**Tautan Aplikasi**
+
 | Layanan | Tautan |
 | :--- | :--- |
 | Aplikasi web | https://gamikuapp-a26cs272-fe.vercel.app |
@@ -422,7 +424,7 @@ Daftar bahan yang perlu dibelanjakan, dipakai untuk halaman Belanja.
 
 ---
 
-## 📁 IMLEMENTASI WIDGET
+## 📁 IMPLEMENTASI WIDGET
 
 Halaman **Beranda** tersusun dari beberapa widget yang menampilkan kondisi stok secara ringkas. Seluruh widget mengambil data dari view `v_stok_terkini` dan tabel `bahan_baku` lewat `stokService.js`, kecuali widget AI yang memanggil layanan FastAPI.
 
