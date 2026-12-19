@@ -1,0 +1,13 @@
+# Lingkungan virtual dan cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Rahasia: JANGAN PERNAH diunggah ke GitHub
+.env
+.env.*
+*.key
+
+# Folder lokal Vercel
+.vercel/
