@@ -15,6 +15,23 @@
 
 ---
 
+## 📁 PROFIL SINGKAT MITRA
+
+GAMIKU merupakan usaha kuliner yang beroperasi di Big Mall, Samarinda, Kalimantan Timur. Gerai ini menyajikan menu gami, tempong, geprek, dan cemilan, dengan bahan baku seperti ayam, bebek, ikan nila, cumi, cabai, tomat, dan bumbu khas. GAMIKU memakai Kasir Pintar dalam operasionalnya, dan aplikasi ini melengkapinya dengan pencatatan stok bahan baku.
+
+---
+
+## 📁 PERMASALAHAN & SOLUSI
+
+| Masalah/Kendala | Solusi |
+| :--- | :--- |
+| Stok bahan baku perlu dicek dan dicatat setiap hari agar dapur tidak kehabisan bahan | Pencatatan stok harian digital (stok awal, bahan masuk, bahan terpakai) dengan sisa stok terhitung otomatis |
+| Bahan yang menipis atau habis sulit diketahui lebih awal | Penandaan status stok (Aman atau Menipis) berdasarkan batas minimum tiap bahan, ditampilkan di dashboard |
+| Belanja bahan baku memerlukan acuan jumlah yang perlu dibeli | Daftar belanja otomatis dari bahan yang menipis, lengkap dengan centang **Sudah Dibeli** dan fitur salin daftar |
+| Pola pemakaian bahan dari hari ke hari sulit dilihat | Riwayat stok per periode dengan unduh CSV, serta asisten AI yang memberi prioritas restock |
+
+---
+
 ## 📁 DESKRIPSI APLIKASI
 
 > Stok rapi, dapur lancar!
@@ -24,7 +41,12 @@ harian pada operasional dapur. Pengguna dapat mencatat stok masuk dan
 terpakai, melihat sisa stok, serta mengetahui bahan yang perlu dibeli
 berdasarkan batas minimum masing-masing bahan.
 
-Berikut rancangan UI/UX untuk tampilan Aplikasi (Link Figma: https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1&t=eZvqldQOMjUNL6yK-1).
+| Layanan | Tautan |
+| :--- | :--- |
+| Aplikasi web | https://gamikuapp-a26cs272-fe.vercel.app |
+| Layanan AI (FastAPI) | https://gamikuapp-a26cs272.vercel.app |
+| Dokumentasi API (Swagger) | https://gamikuapp-a26cs272.vercel.app/docs |
+| Desain UI/UX (Figma) | [Lihat Figma](https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1) |
 
 ---
 
@@ -293,15 +315,15 @@ Struktur folder pada project **GAMIKU** disusun untuk mempermudah pengelolaan ko
 ## 📁 STRUKTUR DATABASE
 
 Basis data memakai **Supabase (PostgreSQL)** dengan dua tabel utama dan dua view. Autentikasi pengguna ditangani oleh Supabase Auth.
-
+ 
 ### Diagram Relasi
-
+ 
 ```mermaid
 erDiagram
     BAHAN_BAKU ||--o{ CATATAN_STOK_HARIAN : "dicatat setiap hari"
     BAHAN_BAKU ||..o| V_STOK_TERKINI : "diringkas"
     BAHAN_BAKU ||..o| V_DAFTAR_BELANJA : "diringkas"
-
+ 
     BAHAN_BAKU {
         bigint id PK
         text nama
@@ -310,7 +332,7 @@ erDiagram
         timestamptz created_at
         timestamptz updated_at
     }
-
+ 
     CATATAN_STOK_HARIAN {
         bigint id PK
         bigint bahan_id FK
@@ -322,7 +344,7 @@ erDiagram
         text sumber
         timestamptz created_at
     }
-
+ 
     V_STOK_TERKINI {
         bigint bahan_id
         text nama
@@ -332,7 +354,7 @@ erDiagram
         numeric stok_sisa
         boolean menipis
     }
-
+ 
     V_DAFTAR_BELANJA {
         bigint bahan_id
         text nama
@@ -342,11 +364,11 @@ erDiagram
         numeric selisih
     }
 ```
-
+ 
 ### Tabel `bahan_baku`
-
+ 
 Data master bahan baku.
-
+ 
 | Kolom | Tipe | Keterangan |
 | :--- | :--- | :--- |
 | `id` | bigint (PK) | Identitas bahan baku |
@@ -355,11 +377,11 @@ Data master bahan baku.
 | `batas_minimum` | numeric | Batas minimum stok; di bawah nilai ini bahan dianggap menipis, bawaan `0` |
 | `created_at` | timestamptz | Waktu data dibuat |
 | `updated_at` | timestamptz | Waktu data terakhir diubah |
-
+ 
 ### Tabel `catatan_stok_harian`
-
+ 
 Catatan stok per bahan per hari.
-
+ 
 | Kolom | Tipe | Keterangan |
 | :--- | :--- | :--- |
 | `id` | bigint (PK) | Identitas catatan |
@@ -369,26 +391,28 @@ Catatan stok per bahan per hari.
 | `stok_masuk` | numeric | Bahan yang masuk pada hari itu |
 | `stok_terpakai` | numeric | Bahan yang terpakai pada hari itu |
 | `stok_sisa` | numeric | Sisa stok, dihitung aplikasi: `stok_awal + stok_masuk - stok_terpakai` |
-| `sumber` | text | Asal catatan, bawaan `manual` |
+| `sumber` | text | Asal catatan: `manual` (diinput lewat aplikasi) atau `dummy` (data uji simulasi) |
 | `created_at` | timestamptz | Waktu data dibuat |
-
+ 
 **Aturan unik:** kombinasi `bahan_id` dan `tanggal` tidak boleh ganda. Mencatat ulang bahan yang sama pada tanggal yang sama akan memperbarui catatan yang ada (upsert).
-
+ 
+**Data uji:** basis data berisi 630 catatan simulasi (`sumber = dummy`) untuk 7 bahan baku selama 90 hari (29 Agustus – 26 November 2026), ditambah 4 catatan `manual` dari pengujian lewat aplikasi. Data ini bukan data nyata GAMIKU.
+ 
 ### View `v_stok_terkini`
-
+ 
 Ringkasan stok terbaru setiap bahan, dipakai untuk dashboard.
-
+ 
 | Kolom | Keterangan |
 | :--- | :--- |
 | `bahan_id`, `nama`, `satuan`, `batas_minimum` | Data bahan baku |
 | `tanggal_terakhir` | Tanggal catatan stok terakhir |
 | `stok_sisa` | Sisa stok pada catatan terakhir |
 | `menipis` | Penanda apakah stok sudah menipis |
-
+ 
 ### View `v_daftar_belanja`
-
+ 
 Daftar bahan yang perlu dibelanjakan, dipakai untuk halaman Belanja.
-
+ 
 | Kolom | Keterangan |
 | :--- | :--- |
 | `bahan_id`, `nama`, `satuan` | Data bahan baku |
@@ -463,6 +487,7 @@ sequenceDiagram
 
 - Analisis AI saat ini berdasarkan **sisa stok dan batas minimum** setiap bahan. Riwayat pemakaian harian belum dikirim ke AI.
 - Layanan AI memakai paket gratis, sehingga permintaan pertama setelah lama tidak dipakai dapat terasa lebih lambat.
+- Jawaban AI bersifat saran pendukung keputusan, bukan pengganti pengecekan stok langsung di dapur.
   
 ---
 
@@ -494,5 +519,60 @@ Kode aplikasi dipisah per folder: `pages` (halaman), `components` (komponen), `s
 
 ---
 
+## 📁 PENERAPAN NILAI TAMBAH
 
-
+Selain fitur dasar pencatatan stok, proyek ini menerapkan butir **Side Quest** pada tiga learning path: Full-Stack (FS), Data Science (DS), dan AI Engineer (AE).
+ 
+### 🖥️ Full-Stack (FS)
+ 
+| Rincian Side Quest | Status | Penerapan | Bukti |
+| :--- | :---: | :--- | :--- |
+| Front-end dan back-end terpisah, terhubung lewat panggilan jaringan | Terpenuhi | React (frontend), FastAPI (layanan AI), dan Supabase (database) berdiri sendiri dan saling terhubung lewat jaringan | `gamiku-app/src/services/` dan bagian **Arsitektur Sistem** |
+| Front-end memakai module bundler | Terpenuhi | Vite | `gamiku-app/vite.config.js` |
+| Antarmuka memakai CSS framework dan komponen UI modern | Terpenuhi | Tailwind CSS, ikon Lucide React, dan komponen buatan sendiri | `gamiku-app/src/components/` |
+| Data tersimpan persisten | Terpenuhi | Supabase PostgreSQL (tabel dan view) | Bagian **Struktur Database** |
+| Menangani kegagalan aplikasi dan layanan AI dengan pesan yang jelas | Terpenuhi | Pesan khusus untuk batas waktu, layanan tidak terjangkau, dan layanan padat, disertai tombol **Coba Lagi** | `gamiku-app/src/services/aiService.js` |
+| Validasi data di sisi back-end | Sebagian | Validasi skema Pydantic pada layanan AI | `gamiku-ai-service/app/main.py` |
+| Antarmuka responsif dengan keputusan desain yang jelas | Terpenuhi | Tampilan menyesuaikan ponsel hingga desktop, dengan warna mengikuti identitas GAMIKU | `gamiku-app/src/pages/` |
+| Mockup dibuat sebelum pengembangan | Terpenuhi | Rancangan UI/UX dibuat di Figma | [Desain Figma](https://www.figma.com/design/Ujt2xQd7nFF4gGFCLfCWl5/GAMIKU---STOK-APP?node-id=0-1&t=eZvqldQOMjUNL6yK-1) |
+| Riwayat kode dikelola dengan Git dan GitHub | Terpenuhi | Repositori GitHub proyek | Repositori ini |
+| Aplikasi di-deploy ke free tier | Terpenuhi | Frontend dan layanan AI di Vercel (paket gratis) | Bagian **Tautan Aplikasi** |
+ 
+### 📊 Data Science (DS)
+ 
+| Rincian Side Quest | Status | Penerapan | Bukti |
+| :--- | :---: | :--- | :--- |
+| Penggunaan data dummy dengan label yang jelas | Terpenuhi | Basis data berisi 630 catatan stok harian simulasi untuk 7 bahan baku selama 90 hari berturut-turut (29 Agustus – 26 November 2026), diberi label `sumber = dummy`. Empat catatan lain berlabel `manual` berasal dari pengujian lewat aplikasi. Data ini bukan data nyata GAMIKU dan belum menggambarkan kondisi operasional usaha. | Tabel `catatan_stok_harian` dan bagian **Hasil Data Science** |
+| Kamus data (data dictionary) | Terpenuhi | Setiap tabel, view, kolom, tipe data, dan artinya dijelaskan, termasuk rumus `stok_sisa = stok_awal + stok_masuk - stok_terpakai` | Bagian **Struktur Database** |
+ 
+### 🤖 AI Engineer (AE)
+ 
+| Rincian Side Quest | Status | Penerapan | Bukti |
+| :--- | :---: | :--- | :--- |
+| Prompt terstruktur agar hasil konsisten dengan gaya bahasa usaha | Sebagian | Template prompt dan *system instruction* khusus untuk asisten stok GAMIKU (belum memakai contoh *few-shot*) | `gamiku-ai-service/app/main.py` |
+| Membatasi asisten agar menjawab hanya seputar konteks usaha | Sebagian | Instruksi sistem membatasi jawaban pada stok bahan baku dan operasional GAMIKU (belum diuji dengan 10 pertanyaan di luar konteks) | `gamiku-ai-service/app/main.py` |
+| Menangani input tidak valid dan kegagalan layanan AI dengan pesan yang jelas | Terpenuhi | Validasi Pydantic menolak data tidak valid; kegagalan Gemini dan kunci API yang belum diatur dikembalikan sebagai kode error yang jelas | `gamiku-ai-service/app/main.py` |
+| Dokumentasi API yang dapat dicoba langsung | Terpenuhi | Swagger UI otomatis dari FastAPI di `/docs` | [Swagger UI](https://gamikuapp-a26cs272.vercel.app/docs) |
+ 
+---
+ 
+## 📚 SUMBER & REFERENSI
+ 
+Seluruh API, library, dan data berikut digunakan dalam proyek ini.
+ 
+| Komponen | Jenis | Sumber |
+| :--- | :--- | :--- |
+| Gemini API | API model generatif proprietary | https://ai.google.dev |
+| `google-genai` | Library Python | https://pypi.org/project/google-genai |
+| FastAPI | Framework REST API | https://fastapi.tiangolo.com |
+| Pydantic | Validasi data | https://docs.pydantic.dev |
+| Uvicorn | Server ASGI | https://www.uvicorn.org |
+| python-dotenv | Pembaca variabel lingkungan | https://pypi.org/project/python-dotenv |
+| React | Library antarmuka | https://react.dev |
+| Vite | Build tool | https://vite.dev |
+| Tailwind CSS | Framework CSS | https://tailwindcss.com |
+| Lucide React | Ikon antarmuka | https://lucide.dev |
+| Supabase | Database PostgreSQL dan autentikasi | https://supabase.com |
+| Vercel | Hosting | https://vercel.com |
+| Data stok harian simulasi (630 baris) | Dataset dummy buatan tim | Tabel `catatan_stok_harian` (`sumber = dummy`) |
+| `sample_stok.json` | Dataset contoh buatan tim | `gamiku-ai-service/data/sample_stok.json` |
