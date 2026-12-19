@@ -1,5 +1,7 @@
 # <p align="center"> GAMIKU | APLIKASI PENCATATAN STOK BAHAN BAKU
 
+<img width="1920" height="1080" alt="GAMIKU A26-CS272" src="https://github.com/user-attachments/assets/b7dcb829-4e3c-48e7-8adf-aa27d3d8157b" />
+
 ## <p align="center"> Project CAPSTONE ASAH by Dicoding
 
 
@@ -213,86 +215,284 @@ Mengubah nama lengkap dan kata sandi, dengan dialog konfirmasi sebelum perubahan
 ## 📁 STRUKTUR FOLDER
 
 
+Struktur folder pada project **GAMIKU** disusun untuk mempermudah pengelolaan kode program, pemisahan komponen aplikasi, serta pengembangan sistem manajemen stok dan layanan AI.
 
+```text
+/
+├── gamiku-app/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   │
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── header.jpg
+│   │   │   └── logo.png
+│   │   │
+│   │   ├── components/
+│   │   │   ├── NumberStepper.jsx
+│   │   │   ├── PanelAiStokGamiku.jsx
+│   │   │   └── Skeleton.jsx
+│   │   │
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   │   └── supabaseClient.js
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── AuthPage.jsx
+│   │   │   ├── BelanjaPage.jsx
+│   │   │   ├── BerandaPage.jsx
+│   │   │   ├── CatatStokPage.jsx
+│   │   │   ├── PengaturanPage.jsx
+│   │   │   ├── RiwayatPage.jsx
+│   │   │   └── SplashPage.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── aiService.js
+│   │   │   └── stokService.js
+│   │   │
+│   │   ├── utils/
+│   │   │   └── stokHelpers.js
+│   │   │
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
+│   ├── supabase/
+│   │   └── migrations/
+│   │
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+│
+├── gamiku-ai-service/
+│   ├── app/
+│   │   ├── benchmark.py
+│   │   ├── main.py
+│   │   └── preprocessing.py
+│   │
+│   ├── data/
+│   │   └── sample_stok.json
+│   │
+│   ├── .env.example
+│   ├── .gitignore
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 📁 STRUKTUR DATABASE
+
+Basis data memakai **Supabase (PostgreSQL)** dengan dua tabel utama dan dua view. Autentikasi pengguna ditangani oleh Supabase Auth.
+
+### Diagram Relasi
+
+```mermaid
+erDiagram
+    BAHAN_BAKU ||--o{ CATATAN_STOK_HARIAN : "dicatat setiap hari"
+    BAHAN_BAKU ||..o| V_STOK_TERKINI : "diringkas"
+    BAHAN_BAKU ||..o| V_DAFTAR_BELANJA : "diringkas"
+
+    BAHAN_BAKU {
+        bigint id PK
+        text nama
+        text satuan
+        numeric batas_minimum
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    CATATAN_STOK_HARIAN {
+        bigint id PK
+        bigint bahan_id FK
+        date tanggal
+        numeric stok_awal
+        numeric stok_masuk
+        numeric stok_terpakai
+        numeric stok_sisa
+        text sumber
+        timestamptz created_at
+    }
+
+    V_STOK_TERKINI {
+        bigint bahan_id
+        text nama
+        text satuan
+        numeric batas_minimum
+        date tanggal_terakhir
+        numeric stok_sisa
+        boolean menipis
+    }
+
+    V_DAFTAR_BELANJA {
+        bigint bahan_id
+        text nama
+        text satuan
+        numeric stok_sisa
+        numeric batas_minimum
+        numeric selisih
+    }
+```
+
+### Tabel `bahan_baku`
+
+Data master bahan baku.
+
+| Kolom | Tipe | Keterangan |
+| :--- | :--- | :--- |
+| `id` | bigint (PK) | Identitas bahan baku |
+| `nama` | text | Nama bahan baku |
+| `satuan` | text | Satuan stok, bawaan `kg` |
+| `batas_minimum` | numeric | Batas minimum stok; di bawah nilai ini bahan dianggap menipis, bawaan `0` |
+| `created_at` | timestamptz | Waktu data dibuat |
+| `updated_at` | timestamptz | Waktu data terakhir diubah |
+
+### Tabel `catatan_stok_harian`
+
+Catatan stok per bahan per hari.
+
+| Kolom | Tipe | Keterangan |
+| :--- | :--- | :--- |
+| `id` | bigint (PK) | Identitas catatan |
+| `bahan_id` | bigint (FK) | Mengacu ke `bahan_baku.id` |
+| `tanggal` | date | Tanggal pencatatan |
+| `stok_awal` | numeric | Stok di awal hari |
+| `stok_masuk` | numeric | Bahan yang masuk pada hari itu |
+| `stok_terpakai` | numeric | Bahan yang terpakai pada hari itu |
+| `stok_sisa` | numeric | Sisa stok, dihitung aplikasi: `stok_awal + stok_masuk - stok_terpakai` |
+| `sumber` | text | Asal catatan, bawaan `manual` |
+| `created_at` | timestamptz | Waktu data dibuat |
+
+**Aturan unik:** kombinasi `bahan_id` dan `tanggal` tidak boleh ganda. Mencatat ulang bahan yang sama pada tanggal yang sama akan memperbarui catatan yang ada (upsert).
+
+### View `v_stok_terkini`
+
+Ringkasan stok terbaru setiap bahan, dipakai untuk dashboard.
+
+| Kolom | Keterangan |
+| :--- | :--- |
+| `bahan_id`, `nama`, `satuan`, `batas_minimum` | Data bahan baku |
+| `tanggal_terakhir` | Tanggal catatan stok terakhir |
+| `stok_sisa` | Sisa stok pada catatan terakhir |
+| `menipis` | Penanda apakah stok sudah menipis |
+
+### View `v_daftar_belanja`
+
+Daftar bahan yang perlu dibelanjakan, dipakai untuk halaman Belanja.
+
+| Kolom | Keterangan |
+| :--- | :--- |
+| `bahan_id`, `nama`, `satuan` | Data bahan baku |
+| `stok_sisa` | Sisa stok saat ini |
+| `batas_minimum` | Batas minimum stok |
+| `selisih` | Selisih stok terhadap batas minimum |
+
+---
+
+## 📁 IMLEMENTASI WIDGET
+
+Halaman **Beranda** tersusun dari beberapa widget yang menampilkan kondisi stok secara ringkas. Seluruh widget mengambil data dari view `v_stok_terkini` dan tabel `bahan_baku` lewat `stokService.js`, kecuali widget AI yang memanggil layanan FastAPI.
+
+### Daftar Widget
+
+| Widget | Fungsi | Sumber data | Berkas |
+| :--- | :--- | :--- | :--- |
+| **Banner & tombol Catat Stok** | Pintasan ke halaman Catat Stok | - | `pages/BerandaPage.jsx` |
+| **Kartu Ringkasan** (Total Bahan, Stok Aman, Stok Menipis) | Menampilkan jumlah bahan per status; setiap kartu dapat diklik untuk menyaring daftar stok | `bahan_baku`, `v_stok_terkini` | `pages/BerandaPage.jsx` |
+| **Asisten & Insight Stok AI** | Analisis prioritas restock dan tanya-jawab stok dengan AI | `v_stok_terkini` → layanan AI | `pages/BerandaPage.jsx` (komponen `PanelAiStokGamiku`), `services/aiService.js` |
+| **Perlu Perhatian** | Daftar bahan di bawah batas minimum, dengan tombol **+ Stok** untuk langsung mencatat bahan masuk | `v_stok_terkini` | `pages/BerandaPage.jsx` |
+| **Stok Bahan Baku** | Maksimal 5 bahan terbaru lengkap dengan sisa stok, tanggal update, dan bilah progres; mengikuti filter dari kartu ringkasan | `v_stok_terkini` | `pages/BerandaPage.jsx` |
+
+### Fitur Interaktif
+
+- Mengeklik kartu **Stok Aman** atau **Stok Menipis** menyaring widget *Stok Bahan Baku*; mengeklik kartu yang sama lagi mengembalikan ke semua bahan.
+- Mengeklik sebuah bahan membuka halaman Catat Stok dengan bahan itu terpilih untuk mencatat pemakaian. Tombol **+ Stok** pada *Perlu Perhatian* membukanya untuk mencatat bahan masuk.
+- Panjang bilah progres dihitung dari sisa stok terhadap dua kali batas minimum (minimal 8%, maksimal 100%), merah untuk stok menipis dan hijau untuk stok aman.
+- Saat data dimuat, widget menampilkan *skeleton* sebagai indikator loading.
+
+### Widget Asisten & Insight Stok AI
+
+Widget ini memiliki dua fitur:
+
+1. **Analisis Stok**: meminta ringkasan kondisi stok dan prioritas restock. Hasil ditampilkan bersama nama model dan jumlah item yang diproses.
+2. **Tanya Asisten**: pengguna mengetik pertanyaan bebas seputar stok, lalu asisten menjawab berdasarkan data stok terkini.
+
+#### Alur Kerja
+
+```mermaid
+sequenceDiagram
+    actor P as Pengguna
+    participant W as Widget AI (React)
+    participant S as aiService.js
+    participant A as Layanan AI (FastAPI)
+    participant G as Gemini API
+
+    P->>W: Klik "Analisis Stok" atau kirim pertanyaan
+    W->>S: fetchStokInsight / askAsistenStok
+    S->>S: Normalisasi dan validasi item stok
+    S->>A: POST /api/v1/ai/stok-insight atau /api/v1/ai/asisten-stok
+    A->>A: Preprocessing data stok
+    A->>G: Prompt dan data stok
+    G-->>A: Teks analisis
+    A-->>S: Respons JSON
+    S-->>W: Hasil
+    W-->>P: Tampilkan hasil atau pesan error
+```
+
+#### Validasi dan Penanganan Error
+
+| Kondisi | Penanganan |
+| :--- | :--- |
+| Daftar bahan baku kosong | Tombol **Analisis Stok** dinonaktifkan |
+| Pertanyaan kosong atau kurang dari 2 karakter | Tombol **Tanya** dinonaktifkan dan permintaan ditolak dengan pesan yang jelas |
+| Layanan AI tidak merespons dalam 25 detik | Permintaan dibatalkan dan muncul pesan *timeout* |
+| Layanan AI tidak dapat dijangkau | Muncul pesan gagal terhubung ke layanan AI |
+| Layanan AI mengembalikan status 503 | Ditampilkan pesan ramah bahwa layanan sedang padat, disertai tombol **Coba Lagi** |
+| Alamat layanan AI | Dibaca dari variabel lingkungan `VITE_AI_SERVICE_URL` |
+
+#### Keterbatasan
+
+- Analisis AI saat ini berdasarkan **sisa stok dan batas minimum** setiap bahan. Riwayat pemakaian harian belum dikirim ke AI.
+- Layanan AI memakai paket gratis, sehingga permintaan pertama setelah lama tidak dipakai dapat terasa lebih lambat.
+  
 ---
 
 ## 📁 TEKNOLOGI
 
 <p>
-
 <img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
 <img src="https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
 <img src="https://img.shields.io/badge/VITE-646CFF?style=for-the-badge&logo=vite&logoColor=white"/>
 <img src="https://img.shields.io/badge/TAILWIND%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
 <img src="https://img.shields.io/badge/SUPABASE-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white"/>
-<img src="https://img.shields.io/badge/STATE%20MANAGEMENT-React%20Hooks-blueviolet?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/NAVIGATION-State%20Based%20Tabs-blue?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/ENV-Vite%20Env-yellow?style=for-the-badge"/>
-
-Berikut adalah teknologi utama yang digunakan dalam pengembangan aplikasi **GAMIKU**:
-
-### 1. Frontend & Bahasa Pemrograman
-
-- **React**  
-  Library utama untuk membangun tampilan aplikasi (UI) berbasis komponen.
-
-- **JavaScript (JSX)**  
-  Bahasa pemrograman untuk mengatur logika aplikasi dan menghubungkan tampilan dengan data.
-
-- **Vite**  
-  Build tool untuk menjalankan server pengembangan dan membuat versi produksi.
-
-- **Tailwind CSS**  
-  Framework CSS untuk membuat tampilan yang rapi dan responsif.
-
---- 
-
-### 2. Backend & Database
-
-- **Supabase (Backend-as-a-Service)**  
-  Digunakan sebagai backend aplikasi, meliputi:
-  - **Database (PostgreSQL)** untuk menyimpan data bahan baku dan catatan stok harian
-  - **Database View** untuk menampilkan stok terkini dan daftar belanja
-  - **Authentication** untuk pendaftaran, login, dan pengelolaan akun
-
----
-
-### 3. State & Data Management
-
-- **React Hooks**  
-  `useState`, `useEffect`, `useMemo`, `useCallback`, dan `useRef` digunakan untuk mengelola data dan perubahan tampilan.
-
----
-
-### 4. Konfigurasi & Keamanan
-
-- **Environment Variables (Vite)**  
-  URL dan publishable key Supabase disimpan di file `.env`, sehingga tidak ditulis langsung di dalam kode.
-
----
-
-### 5. Library & Fitur Pendukung
-
-- **Lucide React**: Ikon antarmuka
-- **Intl API**: Format tanggal Indonesia
-- **Blob API**: Unduh laporan CSV
-- **Clipboard API**: Salin daftar belanja
-- **Google Fonts**: Font Plus Jakarta Sans dan Montserrat
-- **ESLint**: Memeriksa kualitas kode
-
----
-
-### 6. Arsitektur Aplikasi
-
-Kode dipisahkan sesuai folder:
-- **pages**: Halaman aplikasi
-- **components**: Komponen yang dapat dipakai ulang
-- **services**: Pengolahan data stok ke Supabase
-- **utils**: Fungsi bantu
-- **lib**: Konfigurasi koneksi Supabase
-
+<img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/FASTAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+<img src="https://img.shields.io/badge/GEMINI%20API-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white"/>
+<img src="https://img.shields.io/badge/VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
 </p>
 
+Teknologi utama yang digunakan dalam pengembangan aplikasi **GAMIKU**:
+
+| Bagian | Teknologi | Kegunaan |
+| :--- | :--- | :--- |
+| **Frontend** | React, JavaScript (JSX), Vite, Tailwind CSS | Tampilan aplikasi yang responsif dan proses build |
+| **Backend & Database** | Supabase (PostgreSQL, Database View, Authentication) | Menyimpan data stok serta mengelola pendaftaran dan login |
+| **Layanan AI** | Python, FastAPI, Gemini API | Analisis prioritas restock dan asisten tanya-jawab stok |
+| **Deployment** | Vercel | Hosting aplikasi web dan layanan AI |
+| **Pendukung** | Lucide React, ESLint | Ikon antarmuka dan pemeriksaan kualitas kode |
+
+Kode aplikasi dipisah per folder: `pages` (halaman), `components` (komponen), `services` (akses data dan AI), `utils` (fungsi bantu), dan `lib` (konfigurasi Supabase).
+
 ---
+
 
 
