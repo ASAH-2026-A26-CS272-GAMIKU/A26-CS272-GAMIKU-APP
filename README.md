@@ -54,6 +54,89 @@ berdasarkan batas minimum masing-masing bahan.
 
 ## 📁 SETUP ENVIRONMENT
 
+**Prasyarat:** Node.js (LTS), Python 3.12, dan akun Supabase serta Google AI Studio (untuk kunci Gemini).
+
+**1. Unduh repositori**
+
+```bash
+git clone [isi URL repositori]
+cd [isi nama folder repositori]
+```
+
+**2. Frontend (`gamiku-app`)**
+
+```bash
+cd gamiku-app
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+```
+
+Isi `.env`:
+
+| Variabel | Keterangan |
+| :--- | :--- |
+| `VITE_SUPABASE_URL` | URL proyek Supabase |
+| `VITE_SUPABASE_ANON_KEY` | Anon/publishable key Supabase |
+| `VITE_AI_SERVICE_URL` | Alamat layanan AI, mis. `http://127.0.0.1:8000` untuk lokal |
+
+**3. Layanan Gen AI (`gamiku-ai-service`)**
+
+```bash
+cd gamiku-ai-service
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env      # isi GEMINI_API_KEY (dan GEMINI_MODEL bila perlu)
+```
+
+**4. Basis data**
+
+Buat tabel `bahan_baku` dan `catatan_stok_harian` serta view `v_stok_terkini` dan `v_daftar_belanja` di Supabase sesuai bagian **Struktur Database**. Data contoh tersedia di `gamiku-ai-service/data/bahan_baku.csv` dan `catatan_stok_harian.csv`.
+
+---
+
+## ▶️ CARA MENJALANKAN APLIKASI
+
+```bash
+# Terminal 1: layanan Gen AI
+cd gamiku-ai-service
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 2: frontend
+cd gamiku-app
+npm run dev
+```
+
+Buka alamat yang tampil di terminal 2 (biasanya `http://localhost:5173`). Aplikasi juga dapat dipakai langsung tanpa menjalankan kode di bagian **Tautan Aplikasi**.
+
+---
+## ▶️ MODEL MACHINE LEARNING
+
+| Item | Keterangan |
+| :--- | :--- |
+| Model | Logistic Regression (`class_weight='balanced'`, `C=1`) untuk memprediksi risiko stok besok (`aman`, `waspada`, `kritis`) |
+| Berkas | `gamiku-ai-service/app/model_risiko_stok.joblib` |
+| Unduh | [Google Drive: isi tautan] (akses diberikan ke `capstone@student.devacademy.id`) |
+| Pelatihan | `gamiku-ai-service/app/Capstone_Project_revisi.ipynb` |
+| Versi pustaka | scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6, joblib 1.6.0 |
+| Detail evaluasi | [README layanan AI](gamiku-ai-service/README.md) |
+
+Memuat model:
+
+```python
+import joblib
+
+artefak = joblib.load("gamiku-ai-service/app/model_risiko_stok.joblib")
+model = artefak["model"]                      # pipeline scikit-learn
+fitur = artefak["fitur"]                      # daftar kolom fitur
+ambang = (artefak["ambang_waspada"], artefak["ambang_kritis"])   # (0.3, 0.6)
+
+skor = model.predict_proba(data[fitur])[:, 1]  # skor risiko 0 sampai 1
+```
+
+Fitur Gen AI (insight dan asisten stok) memakai **Gemini API**, sehingga tidak ada model yang perlu diunduh untuk fitur tersebut.
+
+---
 
 ## 📁 TAMPILAN & FITUR APLIKASI
   
