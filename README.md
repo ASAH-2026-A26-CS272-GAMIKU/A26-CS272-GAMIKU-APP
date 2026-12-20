@@ -95,7 +95,6 @@ cp .env.example .env      # isi GEMINI_API_KEY (dan GEMINI_MODEL bila perlu)
 Buat tabel `bahan_baku` dan `catatan_stok_harian` serta view `v_stok_terkini` dan `v_daftar_belanja` di Supabase sesuai bagian **Struktur Database**. Data contoh tersedia di `gamiku-ai-service/data/bahan_baku.csv` dan `catatan_stok_harian.csv`.
 
 ---
-</details>
 
 ## ▶️ CARA MENJALANKAN APLIKASI
 
@@ -139,6 +138,7 @@ skor = model.predict_proba(data[fitur])[:, 1]  # skor risiko 0 sampai 1
 Fitur Gen AI (insight dan asisten stok) memakai **Gemini API**, sehingga tidak ada model yang perlu diunduh untuk fitur tersebut.
 
 ---
+</details>
 
 <details>
 <summary><h2>📁 TAMPILAN & FITUR APLIKASI<h2></summary>
@@ -658,7 +658,8 @@ Selain fitur dasar pencatatan stok, proyek ini menerapkan butir **Side Quest** p
 ---
 </details>
 
-## 📁 SUMBER & REFERENSI
+<details>
+<summary><h2>📁 SUMBER & REFERENSI<h2></summary>
  
 Seluruh API, library, dan data berikut digunakan dalam proyek ini.
  
@@ -678,3 +679,6 @@ Seluruh API, library, dan data berikut digunakan dalam proyek ini.
 | Vercel | Hosting | https://vercel.com |
 | Data stok harian simulasi (630 baris) | Dataset dummy buatan tim | Tabel `catatan_stok_harian` (`sumber = dummy`) |
 | `sample_stok.json` | Dataset contoh buatan tim | `gamiku-ai-service/data/sample_stok.json` |
+
+---
+</details>
