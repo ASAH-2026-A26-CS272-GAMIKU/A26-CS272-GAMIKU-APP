@@ -52,7 +52,8 @@ berdasarkan batas minimum masing-masing bahan.
 
 ---
 
-## 📁 SETUP ENVIRONMENT
+<details>
+<summary><h2>📁 SETUP ENVIRONMENT<h2></summary>
 
 **Prasyarat:** Node.js (LTS), Python 3.12, dan akun Supabase serta Google AI Studio (untuk kunci Gemini).
 
@@ -94,6 +95,7 @@ cp .env.example .env      # isi GEMINI_API_KEY (dan GEMINI_MODEL bila perlu)
 Buat tabel `bahan_baku` dan `catatan_stok_harian` serta view `v_stok_terkini` dan `v_daftar_belanja` di Supabase sesuai bagian **Struktur Database**. Data contoh tersedia di `gamiku-ai-service/data/bahan_baku.csv` dan `catatan_stok_harian.csv`.
 
 ---
+</details>
 
 ## ▶️ CARA MENJALANKAN APLIKASI
 
@@ -138,7 +140,8 @@ Fitur Gen AI (insight dan asisten stok) memakai **Gemini API**, sehingga tidak a
 
 ---
 
-## 📁 TAMPILAN & FITUR APLIKASI
+<details>
+<summary><h2>📁 TAMPILAN & FITUR APLIKASI<h2></summary>
   
 ### 1. SplashPage
 
@@ -321,8 +324,10 @@ Mengubah nama lengkap dan kata sandi, dengan dialog konfirmasi sebelum perubahan
 <img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/1befd7c3-f5a3-4da7-a89f-dbc140c1f8d5" />
 
 ---
+</details>
 
-## 📁 STRUKTUR FOLDER
+<details>
+<summary><h2>📁 STRUKTUR FOLDER<h2></summary>
 
 
 Struktur folder pada project **GAMIKU** disusun untuk mempermudah pengelolaan kode program, pemisahan komponen aplikasi, serta pengembangan sistem manajemen stok dan layanan AI.
@@ -399,8 +404,10 @@ Struktur folder pada project **GAMIKU** disusun untuk mempermudah pengelolaan ko
 ```
 
 ---
+</details>
 
-## 📁 STRUKTUR DATABASE
+<details>
+<summary><h2>📁 STRUKTUR DATABASE<h2></summary>
 
 Basis data memakai **Supabase (PostgreSQL)** dengan dua tabel utama dan dua view. Autentikasi pengguna ditangani oleh Supabase Auth.
  
@@ -509,8 +516,10 @@ Daftar bahan yang perlu dibelanjakan, dipakai untuk halaman Belanja.
 | `selisih` | Selisih stok terhadap batas minimum |
 
 ---
+</details>
 
-## 📁 IMPLEMENTASI WIDGET
+<details>
+<summary><h2>📁  IMPLEMENTASI WIDGET<h2></summary>
 
 Halaman **Beranda** tersusun dari beberapa widget yang menampilkan kondisi stok secara ringkas. Seluruh widget mengambil data dari view `v_stok_terkini` dan tabel `bahan_baku` lewat `stokService.js`, kecuali widget AI yang memanggil layanan FastAPI.
 
@@ -578,8 +587,10 @@ sequenceDiagram
 - Jawaban AI bersifat saran pendukung keputusan, bukan pengganti pengecekan stok langsung di dapur.
   
 ---
+</details>
 
-## 📁 TEKNOLOGI
+<details>
+<summary><h2>📁  TEKNOLOGI<h2></summary>
 
 <p>
 <img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
@@ -606,8 +617,10 @@ Teknologi utama yang digunakan dalam pengembangan aplikasi **GAMIKU**:
 Kode aplikasi dipisah per folder: `pages` (halaman), `components` (komponen), `services` (akses data dan AI), `utils` (fungsi bantu), dan `lib` (konfigurasi Supabase).
 
 ---
+</details>
 
-## 📁 PENERAPAN NILAI TAMBAH
+<details>
+<summary><h2>📁 PENERAPAN NILAI TAMBAH<h2></summary>
 
 Selain fitur dasar pencatatan stok, proyek ini menerapkan butir **Side Quest** pada tiga learning path: Full-Stack (FS), Data Science (DS), dan AI Engineer (AE).
  
@@ -643,8 +656,9 @@ Selain fitur dasar pencatatan stok, proyek ini menerapkan butir **Side Quest** p
 | Dokumentasi API yang dapat dicoba langsung | Terpenuhi | Swagger UI otomatis dari FastAPI di `/docs` | [Swagger UI](https://gamikuapp-a26cs272.vercel.app/docs) |
  
 ---
- 
-## 📚 SUMBER & REFERENSI
+</details>
+
+## 📁 SUMBER & REFERENSI
  
 Seluruh API, library, dan data berikut digunakan dalam proyek ini.
  
