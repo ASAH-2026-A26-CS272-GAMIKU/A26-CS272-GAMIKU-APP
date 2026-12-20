@@ -196,7 +196,7 @@ Proyek **API Prediksi Risiko Stok** sudah aktif di Vercel:
 - **Catatan keamanan:** API sengaja dibuat tanpa header `X-API-Key` sesuai keputusan tim; bagikan alamat produksi hanya kepada tim dan **jangan pernah mengunggah file `.env`** ke GitHub.
 
 ### 7.2 Menjalankan Lokal
-- **API Prediksi (`revisi/`):** pastikan `main.py` dan `preprocessing.py` ada dalam satu folder yang sama dengan file di `revisi/`, buat venv Python `3.11–3.13`, lalu jalankan:
+- **API Prediksi:** pastikan `main.py` dan `preprocessing.py` ada dalam satu folder yang sama dengan file di `revisi/`, buat venv Python `3.11–3.13`, lalu jalankan:
   ```bash
   pip install -r requirements-api.txt
   python cek_gemini.py            # opsional: uji kunci Gemini
@@ -216,6 +216,5 @@ Proyek **API Prediksi Risiko Stok** sudah aktif di Vercel:
 
 ## 8. Catatan Struktur & Sinkronisasi Antar Layanan
 
-- **Folder `revisi/`** berisi artefak lengkap model ML (`Capstone_Project_revisi.ipynb`, dataset DS `bahan_baku.csv` & `catatan_stok_harian.csv`, `train.csv`, `test.csv`, `model_risiko_stok.joblib`, `rekomendasi_ai.py`, `cek_gemini.py`, uji otomatis `test_api.py` & `test_rekomendasi.py`, `conftest.py`, `requirements.txt`, `requirements-api.txt`, `PANDUAN_DEPLOY_VERCEL.md`, `contoh_request_kritis.json`). Untuk menjalankan atau menguji ulang secara lokal dari `revisi/`, pastikan `main.py` dan `preprocessing.py` dari paket deploy ikut disalin ke folder tersebut.
+- berisi artefak lengkap model ML (`Capstone_Project_revisi.ipynb`, dataset DS `bahan_baku.csv` & `catatan_stok_harian.csv`, `train.csv`, `test.csv`, `model_risiko_stok.joblib`, `rekomendasi_ai.py`, `cek_gemini.py`, uji otomatis `test_api.py` & `test_rekomendasi.py`, `conftest.py`, `requirements.txt`, `requirements-api.txt`, `PANDUAN_DEPLOY_VERCEL.md`, `contoh_request_kritis.json`). Untuk menjalankan atau menguji ulang secara lokal dari `revisi/`, pastikan `main.py` dan `preprocessing.py` dari paket deploy ikut disalin ke folder tersebut.
 - **Folder `gamiku-ai-service/`** di `gamiku-app-capstone` adalah layanan Gemini terpisah yang saat ini dipanggil oleh frontend `gamiku-app` melalui `VITE_AI_SERVICE_URL`.
-- **Keamanan `.env`:** sebelum membagikan repo atau zip, pastikan tidak ada file `.env` yang ikut terunggah dan cabut/perbarui kunci API lama bila pernah ikut terkirim.
